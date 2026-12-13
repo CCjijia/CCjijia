@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Chicken Club·闲人免进（深色）</title>
+<style>
+    * { box-sizing: border-box; }
+
+    /* 字体族：与浅色版完全一致，整页统一在宋体系里，只靠字重、字号、颜色分层级 */
+    :root {
+        --font-body: "宋体", SimSun, "Songti SC", STSong, "Source Han Serif SC", "Noto Serif SC", "SimSun-ExtB", serif;
+        --font-title: "华文中宋", STZhongsong, "宋体", SimSun, "Songti SC", STSong, "Source Han Serif SC", serif;
+        --font-mono: Consolas, "Courier New", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+    }
+
+    body {
+        margin: 0;
+        padding: 48px 20px 60px;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.9;
+        color: #dcdfe1;
+        background: #14181a;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection { background: #2b4a52; color: #ffffff; }
+
+    .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* ===== 第一行：标题 · 自定义文字 · 版本号 · 切换按钮 ===== */
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 26px;
+        margin: 0 0 26px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #2a3033;
+    }
+
+    .hero-main { flex: 1 1 190px; }
+
+    h1 {
+        margin: 0 0 4px;
+        font-family: var(--font-title);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: #f1f4f5;
+    }
+
+    .meta {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: #7f878c;
+        letter-spacing: 0.5px;
+    }
+
+    .info {
+        flex: none;
+        padding-left: 20px;
+        border-left: 1px solid #2a3033;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: #7f878c;
+    }
+
+    .info p { margin: 0; }
+
+    /* 时间小卡片 */
+    .clock {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        min-width: 88px;
+        padding: 5px 10px;
+        line-height: 1.35;
+        background: #1a2023;
+        border: 1px solid #303a3e;
+        border-radius: 7px;
+    }
+
+    .clock-time {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #d6ecf2;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum";
+    }
+
+    .clock-date {
+        font-size: 11px;
+        letter-spacing: 0.2px;
+        color: #7f878c;
+    }
+
+    /* 切换按钮 */
+    .switcher {
+        display: flex;
+        flex: none;
+        gap: 8px;
+    }
+
+    .switch {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 30px;
+        padding: 0 11px;
+        font-size: 13px;
+        color: #8fd6e4;
+        text-decoration: none;
+        white-space: nowrap;
+        background: #1a2023;
+        border: 1px solid #303a3e;
+        border-radius: 6px;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .switch:hover {
+        color: #b8e9f2;
+        background: #222b2f;
+        border-color: #4b6a72;
+    }
+
+    .switch:focus-visible {
+        outline: 2px solid #4b93a3;
+        outline-offset: 2px;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #2a3033;
+        margin: 28px 0;
+    }
+
+    /* ===== 可编辑文字 ===== */
+    .slogan {
+        flex: 0 1 200px;
+        margin: 0;
+        padding: 4px 2px;
+        font-family: var(--font-body);
+        font-size: 15.5px;
+        font-weight: 700;
+        line-height: 1.6;
+        letter-spacing: 0.3px;
+        color: #cfe6ec;
+        border-bottom: 1px dashed transparent;
+        cursor: text;
+        word-break: break-word;
+    }
+
+    .slogan:hover { border-bottom-color: #3d4b50; }
+
+    .slogan:focus { outline: none; }
+
+    .slogan.editing {
+        background: #1c2427;
+        border-bottom: 1px dashed #4b6a72;
+    }
+
+    /* ===== 正文区（以后往这里写内容） ===== */
+    .content h2 {
+        margin: 32px 0 10px;
+        font-family: var(--font-title);
+        font-size: 19px;
+        letter-spacing: 1px;
+        color: #e9eef0;
+    }
+
+    .content p { margin: 0 0 14px; }
+
+    code {
+        padding: 1px 5px;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        color: #b6c8cd;
+        background: #222a2d;
+        border-radius: 3px;
+    }
+
+    footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: #6a7175;
+        border-top: 1px solid #232829;
+    }
+
+    /* 平板：一行装不下时略微收紧，仍保持四块同排 */
+    @media (min-width: 641px) and (max-width: 900px) {
+        .hero { gap: 12px; }
+        .hero-main { flex: 1 1 150px; }
+        h1 {
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+        .slogan {
+            flex: 0 1 160px;
+            font-size: 14px;
+        }
+        .info { font-size: 11.5px; }
+        .clock {
+            min-width: 76px;
+            padding: 4px 8px;
+        }
+        .clock-time { font-size: 14px; }
+        .clock-date { font-size: 10px; }
+        .switch {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        body {
+            padding: 26px 16px 44px;
+            font-size: 15.5px;
+        }
+        .hero {
+            gap: 14px 16px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+        .hero-main { flex: 1 1 100%; }
+        h1 {
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+        .slogan { flex: 1 1 100%; }
+        .info {
+            padding-left: 0;
+            border-left: 0;
+        }
+        .clock { margin-left: auto; }
+        .switcher { width: 100%; }
+        .switch {
+            flex: 1 1 0;
+            height: 36px;
+            font-size: 13.5px;
+        }
+        hr { margin: 22px 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <div class="hero">
+        <div class="hero-main">
+            <h1>闲人免进</h1>
+            <p class="meta">Chicken Club · 鸡架团</p>
+        </div>
+
+        <p class="slogan" id="slogan" role="textbox" tabindex="0" aria-label="可编辑文字">点击此处以自定义文字</p>
+
+        <div class="info">
+            <p>最新版本 10.1.0001</p>
+            <p>当前已是最新版本</p>
+        </div>
+
+        <div class="clock">
+            <span class="clock-time" id="clockTime">--:--</span>
+            <span class="clock-date" id="clockDate">----</span>
+        </div>
+
+        <div class="switcher">
+            <a class="switch" href="about.html">关于</a>
+            <a class="switch" href="jja-new.html">浅色模式</a>
+        </div>
+    </div>
+
+    <!-- ===== 正文区：以后要写的内容都加在这个 div 里 ===== -->
+    <div class="content">
+        <p>这里以后可以写正文。加段落用 <code>&lt;p&gt;…&lt;/p&gt;</code>，加小标题用 <code>&lt;h2&gt;…&lt;/h2&gt;</code>。</p>
+    </div>
+
+    <footer>© 鸡架团 Chicken Club · 本页内容纯属虚构，与现实无关</footer>
+
+</div>
+
+<script>
+    (function () {
+        var slogan = document.getElementById("slogan");
+        var DEFAULT_TEXT = "点击此处以自定义文字";
+        var STORE_KEY = "chickenclub.slogan";
+
+        var editing = false;
+        var backup = "";
+
+        function load() {
+            try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+        }
+
+        function save(text) {
+            try { localStorage.setItem(STORE_KEY, text); } catch (e) { /* 隐身模式忽略 */ }
+        }
+
+        var saved = load();
+        // 清掉旧版本可能存下的「滚木」，避免打开时还显示它
+        if (saved && saved.indexOf("滚木") === 0) {
+            try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+            saved = null;
+        }
+        if (saved) slogan.textContent = saved;
+
+        function selectAll(el) {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+
+        function startEdit() {
+            if (editing) return;
+            editing = true;
+            backup = slogan.textContent;
+            slogan.setAttribute("contenteditable", "true");
+            slogan.classList.add("editing");
+            slogan.focus();
+            selectAll(slogan);
+        }
+
+        function endEdit(commit) {
+            if (!editing) return;
+            editing = false;
+            slogan.setAttribute("contenteditable", "false");
+            slogan.classList.remove("editing");
+
+            if (commit) {
+                var text = slogan.textContent.replace(/\s+/g, " ").trim();
+                if (text) {
+                    slogan.textContent = text;
+                    save(text);
+                } else {
+                    // 留空就还原成改之前的样子，不做任何替换
+                    slogan.textContent = backup || DEFAULT_TEXT;
+                }
+            } else {
+                slogan.textContent = backup || DEFAULT_TEXT;
+            }
+        }
+
+        slogan.addEventListener("click", startEdit);
+
+        slogan.addEventListener("keydown", function (e) {
+            if (!editing) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    startEdit();
+                }
+                return;
+            }
+            if (e.key === "Enter") {
+                e.preventDefault();
+                endEdit(true);
+            } else if (e.key === "Escape") {
+                e.preventDefault();
+                endEdit(false);
+            }
+        });
+
+        slogan.addEventListener("blur", function () {
+            if (editing) endEdit(true);
+        });
+
+        slogan.addEventListener("paste", function (e) {
+            e.preventDefault();
+            var text = (e.clipboardData || window.clipboardData).getData("text");
+            document.execCommand("insertText", false, text);
+        });
+
+        // ===== 时间小卡片 =====
+        var clockTime = document.getElementById("clockTime");
+        var clockDate = document.getElementById("clockDate");
+        var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
+
+        function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+        function tick() {
+            var d = new Date();
+            clockTime.textContent = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+            clockDate.textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日 周" + WEEK[d.getDay()];
+        }
+
+        tick();
+        setInterval(tick, 1000);
+    })();
+</script>
+
+</body>
+</html>

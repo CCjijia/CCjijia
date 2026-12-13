@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 · Chicken Club</title>
+<style>
+    * { box-sizing: border-box; }
+
+    :root {
+        --font-body: "宋体", SimSun, "Songti SC", STSong, "Source Han Serif SC", "Noto Serif SC", "SimSun-ExtB", serif;
+        --font-title: "华文中宋", STZhongsong, "宋体", SimSun, "Songti SC", STSong, "Source Han Serif SC", serif;
+        --font-mono: Consolas, "Courier New", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+    }
+
+    body {
+        margin: 0;
+        padding: 48px 20px 60px;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.9;
+        color: #1e2426;
+        background: #e6ebec;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection { background: #cfe3e7; color: #12282d; }
+
+    .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* ===== 第一行：标题 + 返回按钮 ===== */
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 26px;
+        margin: 0 0 26px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #d3dcdd;
+    }
+
+    .hero-main { flex: 1 1 200px; }
+
+    h1 {
+        margin: 0 0 4px;
+        font-family: var(--font-title);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 3px;
+    }
+
+    .meta {
+        margin: 0;
+        font-size: 14px;
+        color: #6f7a7d;
+        letter-spacing: 0.5px;
+    }
+
+    .switch {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        height: 30px;
+        padding: 0 12px;
+        font-size: 13px;
+        color: #0b6f80;
+        text-decoration: none;
+        white-space: nowrap;
+        background: #eef3f4;
+        border: 1px solid #cbd9dc;
+        border-radius: 6px;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .switch:hover {
+        color: #075764;
+        background: #e2edef;
+        border-color: #0b7285;
+    }
+
+    .switch:focus-visible {
+        outline: 2px solid #0b7285;
+        outline-offset: 2px;
+    }
+
+    /* ===== 信息表 ===== */
+    .table {
+        margin: 0 0 26px;
+        border-top: 1px solid #d3dcdd;
+    }
+
+    .row {
+        display: flex;
+        gap: 16px;
+        padding: 10px 2px;
+        font-size: 15px;
+        border-bottom: 1px solid #dde4e5;
+    }
+
+    .row span:first-child {
+        flex: 0 0 92px;
+        color: #6f7a7d;
+    }
+
+    .row span:last-child { flex: 1 1 auto; }
+
+    h2 {
+        margin: 30px 0 10px;
+        font-family: var(--font-title);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    code {
+        padding: 1px 5px;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        color: #33484d;
+        background: #d9e2e3;
+        border-radius: 3px;
+    }
+
+    footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        font-size: 13px;
+        color: #8b9699;
+        border-top: 1px solid #d8e0e1;
+    }
+
+    @media (max-width: 640px) {
+        body {
+            padding: 26px 16px 44px;
+            font-size: 15.5px;
+        }
+        .hero {
+            gap: 12px 16px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+        h1 {
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+        .hero-main { flex: 1 1 100%; }
+        .switch {
+            height: 36px;
+            flex: 1 1 auto;
+        }
+        .row { font-size: 14.5px; }
+        .row span:first-child { flex: 0 0 76px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <div class="hero">
+        <div class="hero-main">
+            <h1>关于</h1>
+            <p class="meta">Chicken Club · 鸡架团</p>
+        </div>
+        <a class="switch" href="jja-new.html">返回首页</a>
+    </div>
+
+    <div class="table">
+        <div class="row"><span>网站名称</span><span>Chicken Club（鸡架团）</span></div>
+        <div class="row"><span>站长</span><span>鸡架</span></div>
+        <div class="row"><span>当前版本</span><span>10.1.0001</span></div>
+        <div class="row"><span>建站方式</span><span>手写 HTML + CSS，记事本和 VS Code 都行</span></div>
+        <div class="row"><span>页面配色</span><span>浅色、深色两套，手机、平板、电脑都能看</span></div>
+    </div>
+
+    <h2>这个站是干什么的</h2>
+    <p>鸡架太闲了，于是随手写了这么个网页。没有什么宏大用途，就是自己看着顺眼、能放几句想说的话。</p>
+    <p>首页首行里那行“自定义文字”可以点开直接改：回车保存，Esc 取消，清空就会还原成原来的样子，不留痕迹。</p>
+
+    <h2>说明</h2>
+    <p>站内所有文字、人名、机构均为虚构，与现实无关，请勿联想。</p>
+    <p>页面用到的字体全部是系统自带的宋体系（宋体、华文中宋、思源宋体），不联网加载，换台电脑也不会缺字变形。</p>
+
+    <footer>© 鸡架团 Chicken Club · 本页内容纯属虚构，与现实无关</footer>
+
+</div>
+
+</body>
+</html>
